@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · The Last Transmission</title>
+<meta name="description" content="404: the page is gone, but a signal is still transmitting on 40.4 MHz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Ccircle cx='4' cy='4' r='3' fill='%239dff7a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<div class="noise" aria-hidden="true"></div><div class="scan" aria-hidden="true"></div>
+<a class="skip" href="#radio">Skip to receiver</a>
+<header class="top">
+  <div><strong>THE LAST TRANSMISSION</strong><br><span class="mono dim">NIGHT BROADCAST SERVICE</span></div>
+  <div class="mono right">FREQUENCY: 40.4 MHz<br><span class="mono" role="status"><span class="dot" id="dot"></span><span id="sig-label">SIGNAL DETECTED</span></span></div>
+</header>
+<main>
+  <section class="hero">
+    <p class="mono status">STATION STATUS: OFF AIR &nbsp;·&nbsp; <span class="red">ERROR CODE: 404</span></p>
+    <h1>YOU FOUND<br>THE SILENCE.</h1>
+    <p class="lede">The address you're looking for has disappeared into the static. But something is still transmitting.</p>
+    <p class="mono lost">LOST ADDRESS: <span id="lost"></span></p>
+    <p class="dim small">The requested address could not be found on this server.</p>
+    <nav class="escape" aria-label="Escape routes">
+      <a class="btn primary" href="/">RETURN HOME</a>
+      <button class="btn" id="back" type="button">← GO BACK</button>
+    </nav>
+  </section>
+
+  <section class="radio" id="radio" aria-labelledby="rt">
+    <h2 id="rt" class="sr">Shortwave receiver</h2>
+    <div class="panel">
+      <div class="row top-row">
+        <div class="display mono" aria-live="off"><span id="freq">40.0</span><small>MHz</small></div>
+        <div class="meters">
+          <div class="mono dim tiny">SIGNAL</div><div class="bars" id="bars" aria-hidden="true"></div>
+          <div class="mono dim tiny">VU</div><div class="vu" aria-hidden="true"><i id="needle"></i></div>
+        </div>
+        <div class="lamp"><span class="led" id="led"></span><span class="mono tiny dim">LOCK</span></div>
+      </div>
+      <div class="scale" id="scale" aria-hidden="true"><i id="ptr"></i></div>
+      <div class="row ctrl">
+        <button class="btn sq" id="dn" type="button" aria-label="Tune down 0.1 megahertz">−</button>
+        <div class="knob" id="knob" aria-hidden="true"><i></i></div>
+        <button class="btn sq" id="up" type="button" aria-label="Tune up 0.1 megahertz">+</button>
+      </div>
+      <label class="sr" for="tune">Frequency, 39.0 to 42.0 megahertz</label>
+      <input id="tune" type="range" min="390" max="420" step="1" value="395" aria-describedby="hint">
+      <div class="row sw">
+        <button class="btn tiny" id="audio" type="button" aria-pressed="false">AUDIO: OFF</button>
+        <span class="mono dim tiny">AM · SW · FM</span>
+        <button class="redsw" id="redsw" type="button" aria-label="Red switch" aria-expanded="false"></button>
+      </div>
+    </div>
+    <p class="mono hint" id="hint">TUNE THE RECEIVER TO FIND THE LAST TRANSMISSION.<br><span class="dim">Drag the slider, turn the knob, or use ← → keys.</span></p>
+    <p class="mono msg" id="msg" role="status"></p>
+  </section>
+
+  <section class="tx" id="tx" hidden aria-labelledby="txt">
+    <h2 id="txt" class="mono">RECOVERED RECORDING</h2>
+    <div class="meta mono tiny dim"><span>● REC 1987-11-04 03:12:40</span><span>ID: TX-404-0001</span><span>QUALITY: FAINT 91%</span></div>
+    <canvas id="wave" width="600" height="60" aria-hidden="true"></canvas>
+    <pre id="text" class="typed" aria-live="polite"></pre>
+    <div class="row"><button class="btn" id="replay" type="button">↻ REPLAY</button><span class="badge mono">TRANSMISSION RECOVERED ✓</span></div>
+  </section>
+
+  <section class="note" id="comp" hidden aria-labelledby="nt">
+    <h2 id="nt" class="mono red">HIDDEN COMPARTMENT</h2>
+    <p class="hand">To whoever found this station:<br><br>Not every lost thing needs to be found again. Sometimes you just need a way back.<br><br>The station is yours for a moment.<br><br>Take the signal home.</p>
+    <div class="row"><code class="code mono" id="code">HOME-404</code><button class="btn" id="copy" type="button">COPY CODE</button><span class="mono tiny" id="copied" role="status"></span></div>
+  </section>
+
+  <section class="secret mono" id="konami" hidden role="status"><p>You typed what only the old operators typed. Channel 0 is not empty. It is only waiting for you to say hello.</p></section>
+
+  <section class="cols">
+    <div><h2 class="mono">OPERATOR'S LOG</h2>
+      <details><summary>Entry 01 · Night shift</summary><p>The transmitter was built to reach a town that moved away before the first broadcast. We played the music anyway.</p></details>
+      <details><summary>Entry 02 · Storm</summary><p>Lightning took the antenna. A listener still wrote in to say the static sounded like someone breathing.</p></details>
+      <details><summary>Entry 03 · Last day</summary><p>We took the map down. The signal didn't need it. It always knew where the door was.</p></details>
+    </div>
+    <div><h2 class="mono">GUESTBOOK OF THE LOST</h2>
+      <form id="gb" autocomplete="off"><label class="sr" for="gbm">Leave a message for the next visitor</label>
+        <input id="gbm" maxlength="140" minlength="3" placeholder="Leave a message for the next lost soul…" required>
+        <button class="btn" type="submit">TRANSMIT</button></form>
+      <p class="mono tiny red" id="gberr" role="alert"></p>
+      <ul id="gblist" class="gb"></ul></div>
+  </section>
+</main>
+<footer class="mono tiny dim">THE LAST TRANSMISSION · 40.4 MHz · "SOMEWHERE, THE SIGNAL REMAINS."</footer>
+<script src="/assets/app.js"></script>
+</body></html>
